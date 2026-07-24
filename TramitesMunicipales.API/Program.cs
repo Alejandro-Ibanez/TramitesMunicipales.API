@@ -1,4 +1,7 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using TramitesMunicipales.API.Application.Services;
+using TramitesMunicipales.API.Application.Validators;
 using TramitesMunicipales.API.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +19,10 @@ builder.Services.AddCors(options =>
 });
 
 // Add services to the container.
+builder.Services.AddValidatorsFromAssemblyContaining<CreateSolicitudValidator>();
+builder.Services.AddScoped<ISolicitudService, SolicitudService>();
+
+
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
