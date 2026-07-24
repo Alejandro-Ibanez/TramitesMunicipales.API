@@ -1,6 +1,52 @@
 @TramitesMunicipales.API_HostAddress = http://localhost:5297
 
-GET {{TramitesMunicipales.API_HostAddress}}/weatherforecast/
+### 1. Registrar una nueva Solicitud (Tramite)
+POST {{TramitesMunicipales.API_HostAddress}}/api/solicitudes
+Content-Type: application/json
+Accept: application/json
+
+{
+  "ciudadano": "Carlos Mamani",
+  "tipo": 2,
+  "descripcion": "Solicitud formal para el permiso de construccion de vivienda de 3 pisos.",
+  "prioridad": 3
+}
+
+### 2. Obtener solicitudes paginadas (Debe retornar el registro anterior)
+GET {{TramitesMunicipales.API_HostAddress}}/api/solicitudes?page=1&size=10
+Accept: application/json
+
+### 3. Consultar una solicitud por ID (Cambia el '1' por el ID generado)
+GET {{TramitesMunicipales.API_HostAddress}}/api/solicitudes/1
+Accept: application/json
+
+### 4. Editar solicitud / Cambiar de Estado (Transición Válida: Registrado -> EnRevision)
+PUT {{TramitesMunicipales.API_HostAddress}}/api/solicitudes/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "descripcion": "Solicitud formal modificada y evaluada tecnicamente.",
+  "prioridad": 3,
+  "estado": 2
+}
+
+### 5. Intentar Salto de Estado Inválido (Debe fallar con un 400 Bad Request por la Máquina de Estados)
+PUT {{TramitesMunicipales.API_HostAddress}}/api/solicitudes/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "descripcion": "Intento ilegal de saltar a resuelto directo.",
+  "prioridad": 3,
+  "estado": 4
+}
+
+### 6. Eliminar Solicitud (Borrado Lógico)
+DELETE {{TramitesMunicipales.API_HostAddress}}/api/solicitudes/1
+
+### 7. Verificar Borrado Lógico (Debe retornar vacío o excluir el ID 1 al listar de nuevo)
+GET {{TramitesMunicipales.API_HostAddress}}/api/solicitudes?page=1&size=10
 Accept: application/json
 
 ###
