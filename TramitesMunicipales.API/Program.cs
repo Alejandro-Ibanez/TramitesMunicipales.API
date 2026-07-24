@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using TramitesMunicipales.API.Application.Services;
 using TramitesMunicipales.API.Application.Validators;
 using TramitesMunicipales.API.Infrastructure;
+using TramitesMunicipales.API.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,6 +30,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseCors("AngularPolicy");
 
